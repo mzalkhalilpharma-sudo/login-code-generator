@@ -254,22 +254,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1.5px solid rgba(198, 151, 63, 0.35);
     }
 
     .card-logo-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: flex-start;
+      flex-shrink: 0;
     }
 
     .card-logo-img {
-      height: 52px;
+      height: 58px;
       width: auto;
-      max-width: 150px;
+      max-width: 145px;
       object-fit: contain;
       border-radius: 8px;
     }
@@ -280,17 +281,55 @@
       align-items: center;
       text-align: center;
       flex: 1;
+      min-width: 0;
+    }
+
+    .card-user-identity span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #936a1b;
+      text-transform: uppercase;
+    }
+
+    .card-user-identity strong {
+      font-family: 'Cinzel', 'Cairo', 'Inter', sans-serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      color: var(--emerald-dark);
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    .card-desc {
+      margin: 7px 0 0;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--gold-soft);
+      border: 1px solid rgba(198, 151, 63, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .card-avatar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
     }
 
     .avatar-ring {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      padding: 3px;
+      width: 124px;
+      height: 124px;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      padding: 4px;
       background: #fff;
-      box-shadow: 0 6px 16px rgba(11, 93, 75, 0.14);
-      margin-bottom: 8px;
+      box-shadow: 0 8px 20px rgba(11, 93, 75, 0.16);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -305,38 +344,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
+      border-radius: 13px;
     }
 
-    .card-user-identity span {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: #936a1b;
-      text-transform: uppercase;
-    }
-
-    .card-user-identity strong {
-      font-family: 'Cinzel', 'Cairo', 'Inter', sans-serif;
-      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
-      font-weight: 800;
-      color: var(--emerald-dark);
-      line-height: 1.15;
-      word-break: break-word;
-    }
-
-    .card-desc {
-      margin: 6px 0 0;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--gold-soft);
-      border: 1px solid rgba(198, 151, 63, 0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      display: inline-block;
+    @media (max-width: 560px) {
+      .card-brand-header {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .card-user-identity {
+        order: 3;
+        flex-basis: 100%;
+      }
     }
 
     .codes-row {
@@ -611,12 +630,15 @@
             </div>
 
             <div class="card-user-identity">
-              <div class="avatar-ring hidden" id="avatarRing">
-                <img id="avatarPreviewImg" src="" alt="Operator Photo" />
-              </div>
               <span>OPERATOR</span>
               <strong id="cardUserDisplay">test_user</strong>
               <p class="card-desc" id="cardDescDisplay">بطاقة الدخول السريع لنظام العمل عبر الاسكانر</p>
+            </div>
+
+            <div class="card-avatar-right">
+              <div class="avatar-ring hidden" id="avatarRing">
+                <img id="avatarPreviewImg" src="" alt="Operator Photo" />
+              </div>
             </div>
           </div>
 
