@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Login QR & Barcode Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --ink: #10211d;
+      --muted: #5a6d67;
+      --line: #dbe5e1;
+      --emerald: #0b5d4b;
+      --emerald-dark: #073f32;
+      --emerald-soft: #e6f3ef;
+      --gold: #c6973f;
+      --gold-soft: #fbf4e4;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow: 0 10px 28px rgba(16, 33, 29, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+
+    .header p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d7a84e, #b3832b);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border-color: rgba(11, 93, 75, 0.18);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--emerald);
+    }
+
+    .pass-input {
+      padding-right: 72px;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 7px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: #e7efec;
+      color: var(--emerald-dark);
+      border: 1px solid #c8d6d1;
+      z-index: 3;
+    }
+
+    .mode-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mode-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    .mode-item input {
+      margin-top: 3px;
+      accent-color: var(--emerald);
+    }
+
+    .mode-item strong {
+      display: block;
+      font-size: 0.86rem;
+    }
+
+    .mode-item small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .print-card {
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(165deg, #ffffff 0%, #f8fbfa 100%);
+    }
+
+    .card-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, var(--emerald-dark), var(--emerald));
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .card-user {
+      text-align: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid rgba(198, 151, 63, 0.35);
+    }
+
+    .card-user span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #936a1b;
+      text-transform: uppercase;
+    }
+
+    .card-user strong {
+      font-family: 'Cinzel', 'Inter', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      color: var(--emerald-dark);
+      word-break: break-word;
+    }
+
+    .codes-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .code-card {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .code-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .code-preview {
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .code-preview canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .code-raw {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px dashed var(--line);
+      border-radius: 7px;
+      padding: 5px 8px;
+      width: 100%;
+      word-break: break-all;
+    }
+
+    .sandbox {
+      margin-top: 22px;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-card {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    @media (max-width: 520px) {
+      .sim-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-side {
+      background: linear-gradient(160deg, var(--emerald-dark), var(--emerald));
+      color: #fff;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sim-side strong {
+      font-size: 1.05rem;
+      display: block;
+    }
+
+    .sim-side span {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .sim-body {
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .sim-result {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .sim-result.ok {
+      background: #e6f6ee;
+      border-color: #88d1ae;
+      color: #0b5d3b;
+    }
+
+    .log-box {
+      background: #0d1721;
+      color: #9be7c4;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 150px;
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    @media print {
+      @page {
+        size: auto;
+        margin: 10mm;
+      }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+
+      .no-print,
+      .header,
+      .grid > .panel:first-child,
+      .sandbox {
+        display: none !important;
+      }
+
+      .container,
+      .grid,
+      .grid > .panel {
+        display: block !important;
+        width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header no-print">
+      <div>
+        <h1>Quick Login QR &amp; Barcode Generator</h1>
+        <p>Scan your credentials directly into User Name &amp; Password fields</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-soft" id="resetBtn">Reset Sample</button>
+        <button type="button" class="btn-outline" id="clearBtn">Clear</button>
+        <button type="button" class="btn-gold" id="printBtn">Print Card</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel no-print">
+        <h2>Credentials &amp; Scan Mode</h2>
+
+        <div class="field">
+          <label for="userInput">User Name</label>
+          <input type="text" id="userInput" value="test_user" placeholder="e.g. test_user" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="passInput">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="passInput" class="pass-input" value="000123" placeholder="e.g. 000123" autocomplete="off" />
+            <button type="button" class="toggle-btn" id="togglePass">Show</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Scanner Keystroke Sequence</label>
+          <div class="mode-list">
+            <label class="mode-item">
+              <input type="radio" name="mode" value="tab_enter" checked />
+              <div>
+                <strong>Single Code: User + [TAB] + Pass + [ENTER]</strong>
+                <small>Types user, tabs to password, types password, and presses Enter.</small>
+              </div>
+            </label>
+            <label class="mode-item">
+              <input type="radio" name="mode" value="tab_only" />
+              <div>
+                <strong>Single Code: User + [TAB] + Pass</strong>
+                <small>Fills both fields without pressing Enter.</small>
+              </div>
+            </label>
+            <label class="mode-item">
+              <input type="radio" name="mode" value="enter_enter" />
+              <div>
+                <strong>Single Code: User + [ENTER] + Pass + [ENTER]</strong>
+                <small>Uses Enter to move between fields and submit.</small>
+              </div>
+            </label>
+            <label class="mode-item">
+              <input type="radio" name="mode" value="two_codes" />
+              <div>
+                <strong>Two Separate Codes (User &amp; Pass)</strong>
+                <small>Generates separate codes for User Name and Password.</small>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;" class="no-print">
+          <strong style="color:var(--emerald-dark);">Printable Login Card</strong>
+          <div class="actions">
+            <button type="button" class="btn-outline" id="dlQrBtn">Download QR PNG</button>
+            <button type="button" class="btn-outline" id="dlBarBtn">Download Barcode PNG</button>
+            <button type="button" class="btn-primary" id="printCardBtn">Print</button>
+          </div>
+        </div>
+
+        <div class="print-card">
+          <div class="card-banner">
+            <span>QUICK LOGIN PASS</span>
+            <span id="modeBadge">USER + [TAB] + PASS + [ENTER]</span>
+          </div>
+
+          <div class="card-user">
+            <span>OPERATOR</span>
+            <strong id="cardUserDisplay">test_user</strong>
+          </div>
+
+          <div class="codes-row" id="codesRow"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel sandbox no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; border:none; padding:0;">Test Scan Sandbox</h2>
+        <button type="button" class="btn-outline" id="clearTestBtn">Clear Test</button>
+      </div>
+
+      <div class="sandbox-grid">
+        <div class="sim-card">
+          <div class="sim-side">
+            <div>
+              <strong>SofTech</strong>
+              <span>Smart Business</span>
+            </div>
+            <span>Scanner Test</span>
+          </div>
+          <div class="sim-body">
+            <div>
+              <label for="testUser" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Test User Name</label>
+              <input type="text" id="testUser" placeholder="Click here, then scan..." autocomplete="off" />
+            </div>
+            <div>
+              <label for="testPass" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Test Password</label>
+              <input type="text" id="testPass" placeholder="Password appears here..." autocomplete="off" />
+            </div>
+            <div class="sim-result" id="simResult">Waiting for scan...</div>
+          </div>
+        </div>
+
+        <div class="log-box" id="logBox">[Ready] Click "Test User Name" and scan your code.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Pure JS QR Code (Byte mode, ASCII/Latin)
+    const QRGen = (() => {
+      const EXP = new Array(256);
+      const LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function mul(a, b) {
+        return a === 0 || b === 0 ? 0 : EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function rsEC(data, ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= mul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        const rem = new Array(ecLen).fill(0);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          rem.shift();
+          rem.push(0);
+          for (let j = 0; j < ecLen; j++) {
+            rem[j] ^= mul(poly[j + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      const SPECS = [
+        null,
+        { size: 21, dataBytes: 19, ecBytes: 7, maxLen: 17 },
+        { size: 25, dataBytes: 34, ecBytes: 10, maxLen: 32 },
+        { size: 29, dataBytes: 55, ecBytes: 15, maxLen: 53 },
+        { size: 33, dataBytes: 80, ecBytes: 20, maxLen: 78 },
+        { size: 37, dataBytes: 108, ecBytes: 26, maxLen: 106 }
+      ];
+
+      function render(canvas, text, px = 180) {
+        const ctx = canvas.getContext('2d');
+        const bytes = Array.from(new TextEncoder().encode(text || ' '));
+        let ver = 1;
+        while (ver < SPECS.length && bytes.length > SPECS[ver].maxLen) ver++;
+        const spec = SPECS[ver] || SPECS[SPECS.length - 1];
+        const sliced = bytes.slice(0, spec.maxLen);
+
+        const bits = [];
+        const push = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        push(0b0100, 4);
+        push(sliced.length, 8);
+        sliced.forEach((b) => push(b, 8));
+
+        const maxBits = spec.dataBytes * 8;
+        const term = Math.min(4, maxBits - bits.length);
+        if (term > 0) push(0, term);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const cw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          cw.push(byte);
+        }
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (cw.length < spec.dataBytes) {
+          cw.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        const fullCw = cw.concat(rsEC(cw, spec.ecBytes));
+        const n = spec.size;
+        const grid = Array.from({ length: n }, () => new Array(n).fill(null));
+        const fixed = Array.from({ length: n }, () => new Array(n).fill(false));
+
+        const put = (r, c, v, isFixed = true) => {
+          if (r >= 0 && r < n && c >= 0 && c < n) {
+            grid[r][c] = v ? 1 : 0;
+            if (isFixed) fixed[r][c] = true;
+          }
+        };
+
+        const finder = (tr, lc) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = tr + r;
+              const cc = lc + c;
+              if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              const dark = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (border || center);
+              put(rr, cc, dark, true);
+            }
+          }
+        };
+
+        finder(0, 0);
+        finder(0, n - 7);
+        finder(n - 7, 0);
+
+        if (ver >= 2) {
+          const ar = n - 7;
+          const ac = n - 7;
+          for (let r = -2; r <= 2; r++) {
+            for (let c = -2; c <= 2; c++) {
+              const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+              put(ar + r, ac + c, dark, true);
+            }
+          }
+        }
+
+        for (let i = 8; i < n - 8; i++) {
+          put(6, i, i % 2 === 0, true);
+          put(i, 6, i % 2 === 0, true);
+        }
+        put(n - 8, 8, true, true);
+
+        for (let i = 0; i < 8; i++) {
+          fixed[8][i] = true;
+          fixed[i][8] = true;
+          fixed[8][n - 1 - i] = true;
+          fixed[n - 1 - i][8] = true;
+        }
+        fixed[8][8] = true;
+
+        const stream = [];
+        for (const byte of fullCw) {
+          for (let b = 7; b >= 0; b--) stream.push((byte >> b) & 1);
+        }
+
+        let idx = 0;
+        let up = true;
+        for (let col = n - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let s = 0; s < n; s++) {
+            const row = up ? n - 1 - s : s;
+            for (let dc = 0; dc <= 1; dc++) {
+              const c = col - dc;
+              if (!fixed[row][c]) {
+                grid[row][c] = idx < stream.length ? stream[idx++] : 0;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (!fixed[r][c] && (r + c) % 2 === 0) grid[r][c] ^= 1;
+          }
+        }
+
+        const fmtBits = '0x77c4';
+        const fmt = 0x77c4;
+        void fmtBits;
+        const coords = [
+          [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+          [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+        ];
+        for (let i = 0; i < 15; i++) {
+          const bit = (fmt >> (14 - i)) & 1;
+          const [r, c] = coords[i];
+          grid[r][c] = bit;
+        }
+        for (let i = 0; i < 8; i++) {
+          grid[n - 1 - i][8] = (fmt >> (14 - i)) & 1;
+        }
+        for (let i = 0; i < 7; i++) {
+          grid[8][n - 7 + i] = (fmt >> (6 - i)) & 1;
+        }
+
+        const quiet = 4;
+        const scale = Math.max(2, Math.floor(px / (n + quiet * 2)));
+        const dim = (n + quiet * 2) * scale;
+        canvas.width = dim;
+        canvas.height = dim;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, dim, dim);
+        ctx.fillStyle = '#0b201b';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (grid[r][c] === 1) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      return { render };
+    })();
+
+    // Pure JS Code 128 Barcode (Code A & B)
+    const Bar128 = (() => {
+      const PATTERNS = [
+        "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+        "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+        "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+        "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+        "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+        "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+        "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+        "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+        "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+        "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+        "114131","311141","411131","211412","211214","211232","2331112"
+      ];
+
+      function toA(code) {
+        if (code >= 32 && code <= 95) return code - 32;
+        if (code >= 0 && code <= 31) return code + 64;
+        return null;
+      }
+
+      function toB(code) {
+        if (code >= 32 && code <= 127) return code - 32;
+        return null;
+      }
+
+      function render(canvas, text, height = 74, barW = 2) {
+        const ctx = canvas.getContext('2d');
+        const codes = [];
+        for (let i = 0; i < text.length; i++) {
+          const c = text.charCodeAt(i);
+          if (c > 127) {
+            canvas.width = 230;
+            canvas.height = height;
+            ctx.fillStyle = '#f8faf9';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#5a6d67';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ASCII / Latin characters only', canvas.width / 2, canvas.height / 2);
+            return;
+          }
+          codes.push(c);
+        }
+        if (!codes.length) return;
+
+        let set = toB(codes[0]) !== null ? 'B' : 'A';
+        const syms = [set === 'B' ? 104 : 103];
+        for (const c of codes) {
+          if (set === 'B') {
+            if (toB(c) !== null) syms.push(toB(c));
+            else if (toA(c) !== null) { syms.push(101); set = 'A'; syms.push(toA(c)); }
+          } else {
+            if (toA(c) !== null) syms.push(toA(c));
+            else if (toB(c) !== null) { syms.push(100); set = 'B'; syms.push(toB(c)); }
+          }
+        }
+
+        let sum = syms[0];
+        for (let i = 1; i < syms.length; i++) sum += syms[i] * i;
+        syms.push(sum % 103);
+        syms.push(106);
+
+        const pat = syms.map((s) => PATTERNS[s]).join('');
+        let mods = 0;
+        for (let i = 0; i < pat.length; i++) mods += Number(pat[i]);
+        const quiet = 10 * barW;
+        canvas.width = mods * barW + quiet * 2;
+        canvas.height = height + 12;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        let x = quiet;
+        let dark = true;
+        for (let i = 0; i < pat.length; i++) {
+          const w = Number(pat[i]) * barW;
+          if (dark) {
+            ctx.fillStyle = '#0b201b';
+            ctx.fillRect(x, 6, w, height - 6);
+          }
+          x += w;
+          dark = !dark;
+        }
+      }
+
+      return { render };
+    })();
+
+    const userInput = document.getElementById('userInput');
+    const passInput = document.getElementById('passInput');
+    const togglePass = document.getElementById('togglePass');
+    const cardUserDisplay = document.getElementById('cardUserDisplay');
+    const modeBadge = document.getElementById('modeBadge');
+    const codesRow = document.getElementById('codesRow');
+    const testUser = document.getElementById('testUser');
+    const testPass = document.getElementById('testPass');
+    const simResult = document.getElementById('simResult');
+    const logBox = document.getElementById('logBox');
+
+    function getMode() {
+      return document.querySelector('input[name="mode"]:checked').value;
+    }
+
+    function getPayload() {
+      const u = userInput.value;
+      const p = passInput.value;
+      const mode = getMode();
+
+      if (mode === 'two_codes') {
+        return {
+          two: true,
+          c1: u,
+          c2: p + '\r',
+          label: 'TWO CODES • USER + PASS',
+          desc1: u || '(empty)',
+          desc2: (p || '(empty)') + ' [ENTER]'
+        };
+      }
+      if (mode === 'tab_only') {
+        return {
+          two: false,
+          val: u + '\t' + p,
+          label: 'USER + [TAB] + PASS',
+          desc: `${u} + [TAB] + ${p}`
+        };
+      }
+      if (mode === 'enter_enter') {
+        return {
+          two: false,
+          val: u + '\r' + p + '\r',
+          label: 'USER + [ENTER] + PASS + [ENTER]',
+          desc: `${u} + [ENTER] + ${p} + [ENTER]`
+        };
+      }
+      return {
+        two: false,
+        val: u + '\t' + p + '\r',
+        label: 'USER + [TAB] + PASS + [ENTER]',
+        desc: `${u} + [TAB] + ${p} + [ENTER]`
+      };
+    }
+
+    function updateUI() {
+      const u = userInput.value.trim();
+      cardUserDisplay.textContent = u || 'OPERATOR';
+      const data = getPayload();
+      modeBadge.textContent = data.label;
+
+      if (data.two) {
+        codesRow.innerHTML = `
+          <div class="code-card">
+            <div class="code-title">1. USER NAME</div>
+            <div class="code-preview" style="flex-direction:column; gap:8px;">
+              <canvas id="qr1"></canvas>
+              <canvas id="bar1"></canvas>
+            </div>
+            <div class="code-raw">${data.desc1}</div>
+          </div>
+          <div class="code-card">
+            <div class="code-title">2. PASSWORD</div>
+            <div class="code-preview" style="flex-direction:column; gap:8px;">
+              <canvas id="qr2"></canvas>
+              <canvas id="bar2"></canvas>
+            </div>
+            <div class="code-raw">${data.desc2}</div>
+          </div>
+        `;
+        QRGen.render(document.getElementById('qr1'), data.c1, 140);
+        Bar128.render(document.getElementById('bar1'), data.c1, 56, 2);
+        QRGen.render(document.getElementById('qr2'), data.c2, 140);
+        Bar128.render(document.getElementById('bar2'), data.c2, 56, 2);
+      } else {
+        codesRow.innerHTML = `
+          <div class="code-card">
+            <div class="code-title">2D QR CODE</div>
+            <div class="code-preview"><canvas id="qrMain"></canvas></div>
+            <div class="code-raw">${data.desc}</div>
+          </div>
+          <div class="code-card">
+            <div class="code-title">1D CODE 128 BARCODE</div>
+            <div class="code-preview"><canvas id="barMain"></canvas></div>
+            <div class="code-raw">${data.desc}</div>
+          </div>
+        `;
+        QRGen.render(document.getElementById('qrMain'), data.val, 180);
+        Bar128.render(document.getElementById('barMain'), data.val, 74, 2);
+      }
+    }
+
+    togglePass.addEventListener('click', () => {
+      const hidden = passInput.type === 'password';
+      passInput.type = hidden ? 'text' : 'password';
+      togglePass.textContent = hidden ? 'Hide' : 'Show';
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      userInput.value = 'test_user';
+      passInput.value = '000123';
+      document.querySelector('input[name="mode"][value="tab_enter"]').checked = true;
+      updateUI();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      userInput.value = '';
+      passInput.value = '';
+      updateUI();
+    });
+
+    const doPrint = () => {
+      updateUI();
+      window.print();
+    };
+    document.getElementById('printBtn').addEventListener('click', doPrint);
+    document.getElementById('printCardBtn').addEventListener('click', doPrint);
+
+    function savePng(canvas, name) {
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.download = name;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    document.getElementById('dlQrBtn').addEventListener('click', () => {
+      savePng(document.getElementById('qrMain') || document.getElementById('qr1'), 'login_qr.png');
+    });
+
+    document.getElementById('dlBarBtn').addEventListener('click', () => {
+      savePng(document.getElementById('barMain') || document.getElementById('bar1'), 'login_barcode.png');
+    });
+
+    userInput.addEventListener('input', updateUI);
+    passInput.addEventListener('input', updateUI);
+    document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener('change', updateUI));
+
+    // Sandbox test logic
+    function logMsg(msg) {
+      const t = new Date().toLocaleTimeString('en-GB', { hour12: false });
+      logBox.textContent += `\n[${t}] ${msg}`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function splitScan(raw) {
+      const expU = userInput.value;
+      const expP = passInput.value;
+
+      if (/[\t\r\n]/.test(raw)) {
+        const parts = raw.split(/[\t\r\n]+/).filter(Boolean);
+        if (parts.length >= 2) {
+          testUser.value = parts[0];
+          testPass.value = parts.slice(1).join('');
+          simResult.className = 'sim-result ok';
+          simResult.textContent = `Scanned User: "${testUser.value}" | Pass: "${testPass.value}"`;
+          logMsg(`Split into User="${testUser.value}", Pass="${testPass.value}"`);
+          return;
+        }
+      }
+
+      if (expU && expP && raw.startsWith(expU) && raw.endsWith(expP)) {
+        testUser.value = expU;
+        testPass.value = expP;
+        simResult.className = 'sim-result ok';
+        simResult.textContent = `Matched User: "${expU}" | Pass: "${expP}"`;
+        logMsg(`Matched joined scan -> User="${expU}", Pass="${expP}"`);
+        return;
+      }
+
+      if (expU && raw.startsWith(expU) && raw.length > expU.length) {
+        const rest = raw.slice(expU.length);
+        testUser.value = expU;
+        testPass.value = rest;
+        simResult.className = 'sim-result ok';
+        simResult.textContent = `Split User: "${expU}" | Pass: "${rest}"`;
+        logMsg(`Split prefix -> User="${expU}", Pass="${rest}"`);
+        return;
+      }
+
+      testUser.value = raw;
+      simResult.className = 'sim-result';
+      simResult.textContent = `Captured: "${raw}"`;
+    }
+
+    testUser.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        logMsg('Detected [TAB] -> Focus moved to Test Password');
+        testPass.focus();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        logMsg(`Detected [ENTER] in Test User Name ("${testUser.value}")`);
+        splitScan(testUser.value);
+      }
+    });
+
+    testPass.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        logMsg(`Detected [ENTER] in Test Password -> User="${testUser.value}", Pass="${testPass.value}"`);
+        if (testUser.value && testPass.value) {
+          simResult.className = 'sim-result ok';
+          simResult.textContent = `Ready -> User: "${testUser.value}" | Pass: "${testPass.value}"`;
+        }
+      }
+    });
+
+    document.getElementById('clearTestBtn').addEventListener('click', () => {
+      testUser.value = '';
+      testPass.value = '';
+      simResult.className = 'sim-result';
+      simResult.textContent = 'Waiting for scan...';
+      logBox.textContent = '[Ready] Click "Test User Name" and scan your code.';
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
