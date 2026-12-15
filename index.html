@@ -6,7 +6,7 @@
   <title>Quick Login QR & Barcode Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f7f6;
@@ -32,7 +32,7 @@
 
     body {
       margin: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
@@ -78,7 +78,7 @@
     }
 
     button {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'Cairo', sans-serif;
       font-size: 0.88rem;
       font-weight: 700;
       padding: 9px 15px;
@@ -162,9 +162,10 @@
     }
 
     input[type="text"],
-    input[type="password"] {
+    input[type="password"],
+    input[type="url"] {
       width: 100%;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'Cairo', sans-serif;
       font-size: 0.95rem;
       padding: 10px 12px;
       border: 1.5px solid var(--line);
@@ -232,43 +233,110 @@
       border-radius: 18px;
       padding: 22px;
       background: linear-gradient(165deg, #ffffff 0%, #f8fbfa 100%);
+      position: relative;
     }
 
     .card-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       background: linear-gradient(90deg, var(--emerald-dark), var(--emerald));
       color: #fff;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .card-user {
-      text-align: center;
+    .card-brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1.5px solid rgba(198, 151, 63, 0.35);
     }
 
-    .card-user span {
+    .card-logo-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-logo-img {
+      height: 52px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .card-user-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+
+    .avatar-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      padding: 3px;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(11, 93, 75, 0.14);
+      margin-bottom: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring.hidden {
+      display: none;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .card-user-identity span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 1.2px;
       color: #936a1b;
       text-transform: uppercase;
     }
 
-    .card-user strong {
-      font-family: 'Cinzel', 'Inter', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
+    .card-user-identity strong {
+      font-family: 'Cinzel', 'Cairo', 'Inter', sans-serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
       font-weight: 800;
       color: var(--emerald-dark);
+      line-height: 1.15;
       word-break: break-word;
+    }
+
+    .card-desc {
+      margin: 6px 0 0;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--gold-soft);
+      border: 1px solid rgba(198, 151, 63, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
     }
 
     .codes-row {
@@ -456,7 +524,7 @@
 
     <div class="grid">
       <section class="panel no-print">
-        <h2>Credentials &amp; Scan Mode</h2>
+        <h2>Credentials &amp; Card Settings</h2>
 
         <div class="field">
           <label for="userInput">User Name</label>
@@ -469,6 +537,16 @@
             <input type="password" id="passInput" class="pass-input" value="000123" placeholder="e.g. 000123" autocomplete="off" />
             <button type="button" class="toggle-btn" id="togglePass">Show</button>
           </div>
+        </div>
+
+        <div class="field">
+          <label for="avatarUrlInput">Personal Photo URL (رابط الصورة الشخصية - اختياري)</label>
+          <input type="url" id="avatarUrlInput" value="" placeholder="https://example.com/photo.jpg" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="cardDescInput">Short Card Description (وصف مختصر للكارت)</label>
+          <input type="text" id="cardDescInput" value="بطاقة الدخول السريع لنظام العمل عبر الاسكانر" placeholder="أدخل وصفاً مختصراً للكارت" autocomplete="off" />
         </div>
 
         <div class="field">
@@ -522,9 +600,24 @@
             <span id="modeBadge">USER + [TAB] + PASS + [ENTER]</span>
           </div>
 
-          <div class="card-user">
-            <span>OPERATOR</span>
-            <strong id="cardUserDisplay">test_user</strong>
+          <div class="card-brand-header">
+            <div class="card-logo-box">
+              <img
+                src="https://i.postimg.cc/pTFwMHnB/image.png"
+                alt="Brand Logo"
+                class="card-logo-img"
+                id="brandLogoImg"
+              />
+            </div>
+
+            <div class="card-user-identity">
+              <div class="avatar-ring hidden" id="avatarRing">
+                <img id="avatarPreviewImg" src="" alt="Operator Photo" />
+              </div>
+              <span>OPERATOR</span>
+              <strong id="cardUserDisplay">test_user</strong>
+              <p class="card-desc" id="cardDescDisplay">بطاقة الدخول السريع لنظام العمل عبر الاسكانر</p>
+            </div>
           </div>
 
           <div class="codes-row" id="codesRow"></div>
@@ -730,9 +823,7 @@
           }
         }
 
-        const fmtBits = '0x77c4';
         const fmt = 0x77c4;
-        void fmtBits;
         const coords = [
           [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
           [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
@@ -862,8 +953,13 @@
 
     const userInput = document.getElementById('userInput');
     const passInput = document.getElementById('passInput');
+    const avatarUrlInput = document.getElementById('avatarUrlInput');
+    const cardDescInput = document.getElementById('cardDescInput');
     const togglePass = document.getElementById('togglePass');
     const cardUserDisplay = document.getElementById('cardUserDisplay');
+    const cardDescDisplay = document.getElementById('cardDescDisplay');
+    const avatarRing = document.getElementById('avatarRing');
+    const avatarPreviewImg = document.getElementById('avatarPreviewImg');
     const modeBadge = document.getElementById('modeBadge');
     const codesRow = document.getElementById('codesRow');
     const testUser = document.getElementById('testUser');
@@ -914,9 +1010,36 @@
       };
     }
 
+    function updateAvatar() {
+      const url = avatarUrlInput.value.trim();
+      if (!url) {
+        avatarRing.classList.add('hidden');
+        avatarPreviewImg.removeAttribute('src');
+        return;
+      }
+      avatarPreviewImg.onload = () => {
+        avatarRing.classList.remove('hidden');
+      };
+      avatarPreviewImg.onerror = () => {
+        avatarRing.classList.add('hidden');
+      };
+      avatarPreviewImg.src = url;
+    }
+
     function updateUI() {
       const u = userInput.value.trim();
       cardUserDisplay.textContent = u || 'OPERATOR';
+
+      const desc = cardDescInput.value.trim();
+      if (desc) {
+        cardDescDisplay.textContent = desc;
+        cardDescDisplay.style.display = 'inline-block';
+      } else {
+        cardDescDisplay.style.display = 'none';
+      }
+
+      updateAvatar();
+
       const data = getPayload();
       modeBadge.textContent = data.label;
 
@@ -970,6 +1093,8 @@
     document.getElementById('resetBtn').addEventListener('click', () => {
       userInput.value = 'test_user';
       passInput.value = '000123';
+      avatarUrlInput.value = '';
+      cardDescInput.value = 'بطاقة الدخول السريع لنظام العمل عبر الاسكانر';
       document.querySelector('input[name="mode"][value="tab_enter"]').checked = true;
       updateUI();
     });
@@ -977,6 +1102,8 @@
     document.getElementById('clearBtn').addEventListener('click', () => {
       userInput.value = '';
       passInput.value = '';
+      avatarUrlInput.value = '';
+      cardDescInput.value = '';
       updateUI();
     });
 
@@ -1003,8 +1130,9 @@
       savePng(document.getElementById('barMain') || document.getElementById('bar1'), 'login_barcode.png');
     });
 
-    userInput.addEventListener('input', updateUI);
-    passInput.addEventListener('input', updateUI);
+    [userInput, passInput, avatarUrlInput, cardDescInput].forEach((el) => {
+      el.addEventListener('input', updateUI);
+    });
     document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener('change', updateUI));
 
     // Sandbox test logic
